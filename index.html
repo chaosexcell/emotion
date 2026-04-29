@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>감정의 숲 - 학생 감정 기록 & 분석</title>
+    <meta name="description" content="학생들의 감정을 기록하고 교사가 통계자료로 분석할 수 있는 플랫폼입니다.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Pretendard:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- View Container -->
+        <main id="app-root"></main>
+    </div>
+
+    <!-- Templates -->
+    <template id="tpl-login">
+        <div class="login-container glass-panel fade-in">
+            <div class="logo-area">
+                <h1>✨ 감정의 숲</h1>
+                <p>오늘 하루, 너의 마음은 어땠니?</p>
+            </div>
+            <div class="role-selection">
+                <button class="btn-role student" onclick="app.login('student')">
+                    <span class="emoji">🎒</span> 학생으로 시작하기
+                </button>
+                <button class="btn-role teacher" onclick="app.login('teacher')">
+                    <span class="emoji">👩‍🏫</span> 교사로 대시보드 보기
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-student">
+        <div class="view-header fade-in-down">
+            <h2>안녕, <span id="student-name">학생</span>! 👋</h2>
+            <button class="btn-logout" onclick="app.logout()">처음으로</button>
+        </div>
+        <div class="student-container glass-panel fade-in-up">
+            <h3>오늘 기분이 어때?</h3>
+            <div class="emotion-grid">
+                <div class="emotion-card" onclick="app.selectEmotion('happy')">
+                    <div class="emoji">😄</div>
+                    <span>행복해</span>
+                </div>
+                <div class="emotion-card" onclick="app.selectEmotion('sad')">
+                    <div class="emoji">😢</div>
+                    <span>슬퍼</span>
+                </div>
+                <div class="emotion-card" onclick="app.selectEmotion('angry')">
+                    <div class="emoji">😡</div>
+                    <span>화나</span>
+                </div>
+                <div class="emotion-card" onclick="app.selectEmotion('tired')">
+                    <div class="emoji">😴</div>
+                    <span>피곤해</span>
+                </div>
+                <div class="emotion-card" onclick="app.selectEmotion('calm')">
+                    <div class="emoji">😌</div>
+                    <span>평온해</span>
+                </div>
+            </div>
+            <div class="note-section">
+                <label for="emotion-note">무슨 일이 있었는지 알려줄래? (선택)</label>
+                <textarea id="emotion-note" placeholder="여기에 마음을 적어봐..."></textarea>
+            </div>
+            <button class="btn-submit" onclick="app.submitEmotion()">기록하기</button>
+        </div>
+    </template>
+
+    <template id="tpl-teacher">
+        <div class="view-header fade-in-down">
+            <h2>교사 대시보드 📊</h2>
+            <button class="btn-logout" onclick="app.logout()">처음으로</button>
+        </div>
+        <div class="teacher-container fade-in-up">
+            <div class="dashboard-stats">
+                <div class="stat-card glass-panel">
+                    <h4>오늘의 기록 수</h4>
+                    <div class="stat-value" id="stat-total">0</div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <h4>가장 많은 감정</h4>
+                    <div class="stat-value" id="stat-top-emotion">-</div>
+                </div>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card glass-panel">
+                    <h3>전체 감정 비율 분포</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card glass-panel">
+                    <h3>최근 7일간 감정 기록 추이</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recent-logs glass-panel mt-4">
+                <h3>최근 학생 기록 목록</h3>
+                <div class="table-responsive">
+                    <table class="logs-table">
+                        <thead>
+                            <tr>
+                                <th>날짜/시간</th>
+                                <th>학생</th>
+                                <th>감정</th>
+                                <th>코멘트</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-tbody">
+                            <!-- logs here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
